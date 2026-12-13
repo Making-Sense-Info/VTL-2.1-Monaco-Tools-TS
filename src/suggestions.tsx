@@ -1,10 +1,15 @@
-import { IRange, languages } from "monaco-editor";
+import type { IRange, languages } from "monaco-editor";
 
-export const FUNCTION = languages.CompletionItemKind.Function;
-export const VARIABLE = languages.CompletionItemKind.Variable;
-export const KEYWORD = languages.CompletionItemKind.Keyword;
-export const SNIPPET = languages.CompletionItemKind.Snippet;
-export const INSERT_AS_SNIPPET = languages.CompletionItemInsertTextRule.InsertAsSnippet;
+/**
+ * Numeric Monaco enums. Do not read `require("monaco-editor").languages` at
+ * module load: the package `main` is AMD and `languages` is undefined under
+ * webpack / Docusaurus (use ESM `editor.api` or these constants instead).
+ */
+export const FUNCTION = 1 as languages.CompletionItemKind;
+export const VARIABLE = 4 as languages.CompletionItemKind;
+export const KEYWORD = 17 as languages.CompletionItemKind;
+export const SNIPPET = 27 as languages.CompletionItemKind;
+export const INSERT_AS_SNIPPET = 4 as languages.CompletionItemInsertTextRule;
 
 export const getSuggestionsFromRange = (range: IRange): languages.CompletionItem[] => {
     return [

@@ -274,15 +274,6 @@ export const getSuggestionsFromRange = (range: IRange): languages.CompletionItem
             }
         },
         {
-            label: "levenshtein",
-            kind: FUNCTION,
-            insertText: "levenshtein",
-            range: range,
-            documentation: {
-                value: "The operator returns the levenshtein distance between the two inputed strings.   \n\n **Syntax** \n\n    levenshtein (left, right)  "
-            }
-        },
-        {
             label: "random",
             kind: FUNCTION,
             insertText: "random",
@@ -1340,12 +1331,6 @@ export const getSuggestionsFromRange = (range: IRange): languages.CompletionItem
             documentation: {
                 value: "The operator transposes several Data Points of the operand Data Set into a single Data Point of the resulting Data Set.  \n\n **Syntax** \n\n    op [ pivot identifier , measure ]   "
             }
-        },
-        {
-            label: "customPivot",
-            kind: KEYWORD,
-            insertText: "customPivot",
-            range: range
         },
         {
             label: "unpivot",
